@@ -1,6 +1,6 @@
 # AGENTS.md: JobsDoctor
 
-JobsDoctor ("Resuscitate your job search") is an AI career clinic. The user clicks **Get Started**, checks in with a first name, and does a short intake with **Nurse Ruby**, one question per message: a tap-to-choose status menu (plus a graduation-date menu for students), the scripted "What brings you in today?" rundown, then seven AI steps (Claude), including two reflective questions and a step where the nurse reflects back the criterion behind the job title for the user to confirm or correct, plus a closing "anything else?" question. An animated waiting room (nurse taking notes, career-vitals monitor, Rx pad) runs for at least 20 seconds while the doctor (Claude) writes the **job prescription**: diagnosis and guiding principle, profile, stretch goal, areas to target with roles and pay estimates, questions to ask employers (the first tests the guiding principle), how to get the meeting, a pitch, next steps, and a closing note.
+JobsDoctor ("Resuscitate your job search") is an AI career clinic. The user clicks **Get Started**, checks in with a first name, and does a short intake with **Nurse Ruby**, one question per message: a tap-to-choose status menu (plus a graduation-date menu for students), the scripted "What brings you in today?" rundown, then seven AI steps (Claude), including two reflective questions and a step where the nurse reflects back the criterion behind the job title for the user to confirm or correct, plus a closing "anything else?" question. An animated waiting room (nurse taking notes, career-vitals monitor, Rx pad) runs for at least 20 seconds while the doctor (Claude) writes the **job prescription**, which leads with **Your Avenues**: a ranked shortlist of 3 to 5 avenues, each "[function] in [industry]" (revealed first on an animated Rx pad). Then: diagnosis and guiding principle, profile, stretch goal, areas to target with roles and pay estimates, questions to ask employers (the first tests the guiding principle), how to get the meeting, a pitch, next steps, and a closing note.
 
 ## Project structure
 
@@ -94,6 +94,15 @@ Stop and ask the owner before doing any of these:
 - Escape all AI text before inserting it into the page (`esc()` in `app.html`).
 - Keep answers short and label pay as estimates; never present deadlines as fact.
 - Every route that calls Claude must go through `check_rate()`.
+- The nurse and the doctor stay neutral about every field and employer type; no path is framed as the bad option.
+- `PLAN_PROMPT` includes a reference menu of MBA functions and industries. It is a checklist for coverage, not a script; never hard-code example avenues as defaults.
+
+### Backlog (ideas on hold)
+
+- **Intake overhaul**, including a question about technical proficiency, both in general and with AI tools. The intake already feels long, so fold it in during the redesign rather than adding a step.
+  - From the Build 4 outside check (Nov 30): open "dig deeper" questions felt like "beating a dead horse." Replace them with concrete questions: strongest subjects, most enjoyed subjects, technical and AI skills. Fewer questions, more signal, fewer tokens.
+  - The nurse still flatters ("that's a great pairing"). Enforce the no-flattery rule and add a rubric check for it.
+- **Step-through prescription.** One section at a time, like slides (avenues, diagnosis, questions, pitch, next steps), with a thumbs up or down per section and a way to go back. Log the thumbs to PostHog as a real-user quality signal. The outside tester called the full page "a 5-page printout."
 
 ### Rules learned from real mistakes
 
