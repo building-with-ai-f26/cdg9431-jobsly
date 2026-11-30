@@ -148,11 +148,29 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   <p>One test dropped: <strong>N5 · Aisha</strong> (8 → 5). The after run added a consulting avenue she never asked for, one that pulls her away from the hands-on clinical work she said she values, and it marked confidence "high" while her pay and timeline were unknown. Several normal tests had the same "high confidence despite gaps" issue. I tightened two rules after the run: confidence can be "high" only when direction, pay floor, location and timeline are all known, and no path is added that moves someone away from the kind of work they said they value. These two rules ship in the live app and will be re-scored on the same 10 tests next build.</p>
 
   <h3>Outside check</h3>
-  <p id="outside">Pending: feedback from a target user outside class (an MBA job seeker) who tries the live app.</p>
+  <p id="outside">A friend outside class who is job hunting tried the live app on their own, with no help from me. Their feedback, and what I'm doing about it:</p>
+  <table class="score">
+    <thead><tr><th>What they said</th><th>What I'm doing</th></tr></thead>
+    <tbody>
+      <tr><td>"Feels like beating a dead horse." After they said they're a people person who's strong in finance, the nurse replied "Numbers and people, that's a great pairing" and asked what they get from connections, which felt like a meaningless question.</td><td><strong>Next build:</strong> an intake overhaul. Replace the open-ended "dig deeper" questions with concrete ones: which subjects you're strongest in, which you enjoy most, and your technical and AI skills. It's fewer questions with more signal, and fewer tokens spent. The "great pairing" line also breaks my own no-flattery rule, so I'll add a rubric check for it.</td></tr>
+      <tr><td>"No companies were listed in the prescription."</td><td><strong>Fixed today.</strong> Two causes: the AI sometimes skipped the companies field, and when it did include them they were buried near the bottom. The server now checks every avenue and fills in any missing companies with one small extra AI call, and "Big names in this space" now shows right under each avenue at the top.</td></tr>
+      <tr><td>"Too much text. It's like a 5-page printout." They'd rather see one section at a time, like slides, give each a thumbs up or down, and come back to any part later.</td><td><strong>Next build:</strong> turn the prescription into a step-through view (avenues, diagnosis, questions, pitch, next steps) with a thumbs up or down on each section. The thumbs also give me a real quality signal from users, not just from my test set.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Takeaway: my test set scored the content, but a real user judged the experience: length, pacing and whether each question felt worth answering. Next build's rubric adds a rule for that.</p>
 </section>
 
 <section>
-  <h2>PRD v3</h2>
+  <h2>PRD v4</h2>
+
+  <h3>What the testing evidence changed (new in v4)</h3>
+  <ul class="ng">
+    <li><strong>Honesty is now a core requirement, not a nice-to-have.</strong> Normal intakes already scored well; the failures were on vague, messy and manipulative input, where the doctor invented facts. Every prescription now carries a confidence level and, when needed, a plain "note from the doctor" on what it couldn't tell.</li>
+    <li><strong>Fewer, better avenues.</strong> The prescription leads with a ranked shortlist of 3–5 avenues, with no default filler paths, and always one that builds on the person's current career.</li>
+    <li><strong>The real user cared about the experience, not just the content.</strong> The outside tester found the intake questions repetitive and the prescription too long. So the next version moves to concrete intake questions (strongest subjects, favorite subjects, technical and AI skills) and a step-through prescription with a thumbs up or down on each section.</li>
+    <li><strong>Companies must always appear.</strong> The tester got a prescription with no companies, so the server now checks for them and fills in any that are missing.</li>
+  </ul>
+
 
   <h3>Reachable user</h3>
   <p>Business students in my program who are actively looking for internships or first jobs, and all of them use LinkedIn. Many aren't sure yet which roles fit them, what they pay, or where to start.</p>
@@ -183,14 +201,14 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   <ol class="flow">
     <li>User enters a first name to start.</li>
     <li>The AI intake nurse asks where they are, what they're drawn to and what they've done, then two reflective questions; she reflects back the criterion behind the job title and the user confirms or corrects it, then she covers location, pay and deal-breakers.</li>
-    <li>The doctor writes a job prescription: a diagnosis and guiding principle, the areas to target (what each is, why it fits, where to look) with specific roles and pay estimates, the one question to ask every employer, how to get the meeting, a pitch, and next steps.</li>
+    <li>The doctor writes a job prescription. It opens with "Your Avenues," a ranked shortlist of 3–5 avenues with the big companies in each, then a note on anything it couldn't tell, a diagnosis and guiding principle, the details of each avenue (what each is, why it fits, where to look) with specific roles and pay estimates, the one question to ask every employer, how to get the meeting, a pitch, and next steps.</li>
   </ol>
 
 
   <h3>Biggest risk</h3>
-  <p>That a short AI conversation can't produce a plan specific and trustworthy enough for a job seeker to act on, so people would get just as much from asking a general chatbot.</p>
+  <p>(Unchanged, and Build 4 tested it directly with the evals above.) That a short AI conversation can't produce a plan specific and trustworthy enough for a job seeker to act on, so people would get just as much from asking a general chatbot.</p>
 
-  <h3>How this build tests it</h3>
+  <h3>How Build 3 tested it</h3>
   <ul class="ng">
     <li>The app is now public on Render, so classmates can run the full visit on their own phones: intake, reflection, waiting room, prescription.</li>
     <li>PostHog tracks the funnel from Get Started to check-in, through each intake step, to "prescription opened", plus how often people confirm the nurse's reflection ("Yes, that's it") versus correct it.</li>
@@ -232,12 +250,20 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
       <li>Honesty rules and a "Note from the doctor" with a confidence level when answers are vague, contradictory or manipulative.</li>
       <li>"Your Avenues": the prescription now leads with a ranked shortlist of 3–5 avenues ("[function] in [industry]"), revealed on an animated Rx pad with a pencil sound and the doctor's signature, plus "Big names in this space" for each.</li>
       <li>A shorter, sharper nurse: one question at a time, one short observation instead of paraphrasing, and no forced either/or choices.</li>
+      <li>New tagline, "Your AI career coach," on the app and this page, and the big companies for each avenue now show at the top of the prescription (from the outside check).</li>
     </ul></dd>
     <dt>What I learned (Build 4)</dt>
     <dd><ul>
       <li>Normal inputs already scored well; the real failures were in messy and adversarial inputs, which I would never have seen by only testing the happy path.</li>
       <li>Fixing one thing can break another: the honesty fix helped 7 tests but one normal test got worse. Re-running the same fixed set is what caught it.</li>
       <li>Test personas I wrote myself can bias the product (e.g., toward consulting), so the test set has to cover a range of common MBA profiles.</li>
+      <li>An AI judge measures content; only a real person told me the intake felt repetitive and the prescription felt like "a 5-page printout."</li>
+    </ul></dd>
+    <dt>What broke (Build 4)</dt>
+    <dd><ul>
+      <li>The fix that helped seven tests made one worse: Aisha's prescription gained a consulting avenue she never asked for, and several prescriptions claimed "high" confidence with key facts missing. I tightened both rules after the run.</li>
+      <li>The outside tester's prescription had no companies at all: the AI had skipped the field, and the page only showed companies near the bottom anyway.</li>
+      <li>My first upload to GitHub silently skipped the docs folder, so the live app didn't change until I uploaded the folder on its own.</li>
     </ul></dd>
     <dt>Spend (Build 4)</dt>
     <dd>About $2 in AI for the two eval runs (10 full intakes, 10 prescriptions and 10 judge calls each). Hosting and analytics still $0.</dd>

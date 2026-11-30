@@ -208,6 +208,7 @@ input[type=text]:focus{outline:2px solid var(--red);outline-offset:1px;border-co
 .av-short{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .data-note{margin-top:12px;max-width:720px;background:var(--surface-2);border-left:4px solid var(--muted);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px}
 .names{display:flex;flex-wrap:wrap;gap:6px}
+.av-names{margin-top:8px}
 .name-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:500}
 .av-row{display:flex;gap:12px;align-items:flex-start}
 .av-row strong{font-family:"Playfair Display",Georgia,serif;font-size:19px}
@@ -776,7 +777,7 @@ function renderPlan(){
       <div class="card panel span2 av-panel">
         <h3>Your Avenues</h3>
         <ol class="av-short">${avenuesOf(p).map((a,i)=>`
-          <li><div class="av-row"><span class="num">${i+1}</span><div><strong>${esc(a.name)}</strong>${i===0?'<span class="av-best">Best fit</span>':''}<span class="av-why">${esc(a.one_liner || a.why_it_fits)}</span></div></div></li>`).join("")}</ol>
+          <li><div class="av-row"><span class="num">${i+1}</span><div><strong>${esc(a.name)}</strong>${i===0?'<span class="av-best">Best fit</span>':''}<span class="av-why">${esc(a.one_liner || a.why_it_fits)}</span>${(a.big_names||[]).length ? `<div class="names av-names">${a.big_names.slice(0,5).map(n=>`<span class="name-chip">${esc(n)}</span>`).join("")}</div>` : ""}</div></div></li>`).join("")}</ol>
       </div>
       <div class="diag span2">
         <div class="lbl">Diagnosis</div>
