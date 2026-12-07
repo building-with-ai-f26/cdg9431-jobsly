@@ -72,6 +72,15 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   </div>
 </header>
 
+<section id="demo">
+  <h2>Demo video</h2>
+  <p>Two minutes: the problem, a complete run of the live app, and the test and analytics evidence.</p>
+  <video controls preload="metadata" playsinline style="width:100%;border-radius:14px;border:1px solid var(--line);background:#000">
+    <source src="demo.mp4" type="video/mp4">
+    <source src="demo.mov" type="video/mp4">
+  </video>
+</section>
+
 <section>
   <h2>Prototype</h2>
   <div class="shots">
@@ -248,7 +257,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
     <dd><ul>
       <li><strong>Step-through prescription.</strong> One section at a time, like slides, with Back / Next, progress dots and a "Show all" option (and Save as PDF still prints everything). This came straight from the outside tester, who called the full page "a 5-page printout."</li>
       <li><strong>👍 / 👎 on every section</strong>, logged to PostHog as real-user quality scores; rated sections show a filled dot.</li>
-      <li><strong>Concrete intake questions.</strong> The open "dig deeper" questions are replaced with: what you're strongest at, what you enjoy most, and how strong you are with technology and AI. The nurse no longer flatters ("that's a great pairing") or frames interests as pulling in two directions.</li>
+      <li><strong>Shorter intake.</strong> Dropped the open "dig deeper" question that the outside tester called "beating a dead horse," and added a question on technology and AI skill at the end. The nurse no longer flatters ("that's a great pairing") or frames interests as pulling in two directions.</li>
       <li><strong>AI in business.</strong> The doctor's reference menu now includes technical and AI product management, solutions and forward-deployed engineering, AI strategy and consulting, and AI companies as an industry. A real tester with a tech background showed the menu only covered classic MBA paths.</li>
       <li>"Your AI career coach" now sits under the logo on the app, and a build stamp in the corner confirms each deploy went live.</li>
     </ul></dd>
@@ -353,7 +362,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   </dl>
 </section>
 
-<footer>Build 30 · December 2026</footer>
+<footer>Build 32 · December 2026</footer>
 </div>
 <script>
 // Builds the repo link automatically from the GitHub Pages address (owner.github.io/repo → github.com/owner/repo)

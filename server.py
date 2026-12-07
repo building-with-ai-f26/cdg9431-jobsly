@@ -100,20 +100,18 @@ def ensure_key():
 INTAKE_STEPS = 9  # steps 1-2 are scripted in the app (status menu, short rundown); the AI asks steps 3-9
 
 # What the intake nurse asks at each AI step. One question per step, never two.
-# Steps 3-5 are concrete (strengths, enjoyment, tech/AI skill); step 6 is the one reflection.
+# Step 5 is the one reflection; step 9 asks about technology and AI skill.
 STAGES = {
-    3: ("Ask ONE concrete question: which subjects or kinds of work are they strongest in, for example numbers, people, writing, "
-        "building things, or technology. Keep it short and plain."),
-    4: "Ask ONE concrete question: which of those do they actually enjoy most, the work they would happily do even when nobody asks?",
-    5: ("Ask ONE concrete question: how strong are they with technology and AI tools, from everyday use to building or coding? "
-        "Plain and quick, no either/or framing."),
-    6: ("Give ONE sharp observation: the single most useful insight from everything they said, such as a pattern across their answers "
+    3: "Ask ONE follow-up question about the most important thing missing from their rundown, usually what they have actually done so far or what they are strongest at.",
+    4: "Ask ONE reflective question: a specific moment at work or school when they felt most engaged or most like themselves, and what they were doing.",
+    5: ("Give ONE sharp observation: the single most useful insight from everything they said, such as a pattern across their answers "
         "that they have not named, plus the kind of work it points to. One or two short sentences, under 40 words, using their own details. "
         "It must add something they did not say; restating their answers does not count. Never cast any field or employer type as the bad option. "
         "Then ask only: does that ring true?"),
-    7: "Briefly acknowledge their answer; if they corrected your reflection, adopt their version. Then ask ONE question: where do they want to work, which cities or remote?",
-    8: "Ask ONE question: the minimum yearly pay they would accept.",
-    9: "Ask ONE question: do they have any interviews, meetings or leads already in motion?",
+    6: "Briefly acknowledge their answer; if they corrected your reflection, adopt their version. Then ask ONE question: where do they want to work, which cities or remote?",
+    7: "Ask ONE question: the minimum yearly pay they would accept.",
+    8: "Ask ONE question: do they have any interviews, meetings or leads already in motion?",
+    9: "Ask ONE question: how comfortable are they with technology and AI tools, from everyday use to building or coding?",
 }
 
 INTAKE_PROMPT = """You are the intake nurse at JobsDoctor, an AI career clinic whose tagline is "Resuscitate your job search".

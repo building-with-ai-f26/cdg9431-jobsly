@@ -526,7 +526,7 @@ const STORE = "jobsdoctor-v1";
 // Students also get a tap-to-choose graduation question between steps 1 and 2.
 const AI_STEPS = 9;                  // last step the AI asks
 const TOTAL_STEPS = AI_STEPS + 1;    // plus the closing "anything else?" question
-const REFLECT_STEP = 6;              // the step where the nurse reflects back what she's hearing
+const REFLECT_STEP = 5;              // the step where the nurse reflects back what she's hearing
 const MIN_WAIT_MS = 20000;           // minimum length of the waiting-room sequence
 const FINAL_Q = "Last one before the doctor sees you: is there anything else I should note in your chart? Worries, hopes, anything at all.";
 const STATUS_CHIPS = ["Current student","Working and in school","Recent graduate","Working, looking to advance","Working, looking to pivot"];
@@ -965,6 +965,6 @@ else if (state.plan) { show("waiting"); fillReveal(); setScene("sceneReady"); $(
 else if (state.name && state.messages.length) show("chat");
 else show("landing");
 </script>
-<div class="build-stamp">Build 30</div>
+<div class="build-stamp">Build 32</div>
 </body>
 </html>
