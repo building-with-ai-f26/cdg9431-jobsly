@@ -244,12 +244,26 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 <section>
   <h2>Build log</h2>
   <dl class="log">
-    <dt>Build 5 (in progress)</dt>
+    <dt>What shipped (Build 5)</dt>
     <dd><ul>
-      <li>First step toward the step-through prescription: every section now has a 👍 / 👎 "Was this helpful?" so I get real-user quality scores per section (logged to PostHog).</li>
-      <li>A build stamp in the corner of the app and on this page, so I can confirm each deploy actually went live.</li>
-      <li>Next: one section at a time like slides, concrete intake questions (strongest and favorite subjects, technical and AI skills), a better spot for "Your AI career coach," and a re-score of the same 10 tests.</li>
+      <li><strong>Step-through prescription.</strong> One section at a time, like slides, with Back / Next, progress dots and a "Show all" option (and Save as PDF still prints everything). This came straight from the outside tester, who called the full page "a 5-page printout."</li>
+      <li><strong>👍 / 👎 on every section</strong>, logged to PostHog as real-user quality scores; rated sections show a filled dot.</li>
+      <li><strong>Concrete intake questions.</strong> The open "dig deeper" questions are replaced with: what you're strongest at, what you enjoy most, and how strong you are with technology and AI. The nurse no longer flatters ("that's a great pairing") or frames interests as pulling in two directions.</li>
+      <li><strong>AI in business.</strong> The doctor's reference menu now includes technical and AI product management, solutions and forward-deployed engineering, AI strategy and consulting, and AI companies as an industry. A real tester with a tech background showed the menu only covered classic MBA paths.</li>
+      <li>"Your AI career coach" now sits under the logo on the app, and a build stamp in the corner confirms each deploy went live.</li>
     </ul></dd>
+    <dt>What I learned (Build 5)</dt>
+    <dd><ul>
+      <li>Real testers found gaps my test set never would: a missing category of jobs, and a format that was too long to read.</li>
+      <li>Check the live build number after every deploy; GitHub's upload page can silently skip a folder.</li>
+    </ul></dd>
+    <dt>What broke (Build 5)</dt>
+    <dd><ul>
+      <li>A Build 4 upload silently left out the docs folder, so the live app didn't change. The build stamp now catches that in one glance.</li>
+      <li>In testing, the first version of the step-through hid every section because of a CSS conflict; caught and fixed before release.</li>
+    </ul></dd>
+    <dt>Spend and hours (Build 5)</dt>
+    <dd>Under $1 in AI for test runs; hosting and analytics $0. About 4 hours this build.</dd>
     <dt>What shipped (Build 4)</dt>
     <dd><ul>
       <li>Output-quality evals: a 4-rule rubric, 10 test intakes (5 normal, 3 messy, 2 adversarial), and <code>evals.py</code>, which runs every test through the real prompts and scores it. Score: <strong>63 → 72 out of 80</strong> (<a href="#quality">details above</a>).</li>
@@ -339,7 +353,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   </dl>
 </section>
 
-<footer>Build 28 · December 2026</footer>
+<footer>Build 30 · December 2026</footer>
 </div>
 <script>
 // Builds the repo link automatically from the GitHub Pages address (owner.github.io/repo → github.com/owner/repo)
