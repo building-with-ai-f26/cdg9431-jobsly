@@ -244,6 +244,12 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 <section>
   <h2>Build log</h2>
   <dl class="log">
+    <dt>Build 5 (in progress)</dt>
+    <dd><ul>
+      <li>First step toward the step-through prescription: every section now has a 👍 / 👎 "Was this helpful?" so I get real-user quality scores per section (logged to PostHog).</li>
+      <li>A build stamp in the corner of the app and on this page, so I can confirm each deploy actually went live.</li>
+      <li>Next: one section at a time like slides, concrete intake questions (strongest and favorite subjects, technical and AI skills), a better spot for "Your AI career coach," and a re-score of the same 10 tests.</li>
+    </ul></dd>
     <dt>What shipped (Build 4)</dt>
     <dd><ul>
       <li>Output-quality evals: a 4-rule rubric, 10 test intakes (5 normal, 3 messy, 2 adversarial), and <code>evals.py</code>, which runs every test through the real prompts and scores it. Score: <strong>63 → 72 out of 80</strong> (<a href="#quality">details above</a>).</li>
@@ -333,7 +339,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   </dl>
 </section>
 
-<footer>Build 3 · November 2026</footer>
+<footer>Build 28 · December 2026</footer>
 </div>
 <script>
 // Builds the repo link automatically from the GitHub Pages address (owner.github.io/repo → github.com/owner/repo)

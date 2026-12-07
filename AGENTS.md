@@ -102,6 +102,8 @@ Stop and ask the owner before doing any of these:
 - **Intake overhaul**, including a question about technical proficiency, both in general and with AI tools. The intake already feels long, so fold it in during the redesign rather than adding a step.
   - From the Build 4 outside check (Nov 30): open "dig deeper" questions felt like "beating a dead horse." Replace them with concrete questions: strongest subjects, most enjoyed subjects, technical and AI skills. Fewer questions, more signal, fewer tokens.
   - The nurse still flatters ("that's a great pairing"). Enforce the no-flattery rule and add a rubric check for it.
+- **Rework the "Your AI career coach" placement** on the app landing page. It is currently a tiny red line in capitals above the headline; the owner finds it too small and awkwardly placed. Show 2–3 placement options (e.g., under the JobsDoctor logo, or as the lead line of the subtitle) and let the owner pick before building.
+- **Build stamp.** Show "Build NN" at the bottom of the app and Product Page so a quick look at the live site confirms each upload and deploy came through.
 - **Step-through prescription.** One section at a time, like slides (avenues, diagnosis, questions, pitch, next steps), with a thumbs up or down per section and a way to go back. Log the thumbs to PostHog as a real-user quality signal. The outside tester called the full page "a 5-page printout."
 
 ### Rules learned from real mistakes

@@ -207,6 +207,14 @@ input[type=text]:focus{outline:2px solid var(--red);outline-offset:1px;border-co
 .small{font-size:14.5px;margin:0}
 .av-short{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .data-note{margin-top:12px;max-width:720px;background:var(--surface-2);border-left:4px solid var(--muted);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px}
+.rate{display:flex;align-items:center;gap:6px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.diag .rate{border-top-color:rgba(255,255,255,.35);color:rgba(255,255,255,.85)}
+.rate span{margin-right:4px}
+.rate button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:15px;cursor:pointer;line-height:1.3;filter:grayscale(1);opacity:.75}
+.rate button:hover{opacity:1}
+.rate button.on{filter:none;opacity:1;border-color:var(--red);background:var(--red-soft)}
+.build-stamp{position:fixed;right:10px;bottom:6px;font-size:11px;color:var(--muted);opacity:.6;pointer-events:none}
+@media print{.rate,.build-stamp{display:none}}
 .names{display:flex;flex-wrap:wrap;gap:6px}
 .av-names{margin-top:8px}
 .name-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:500}
@@ -517,7 +525,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const track = (name, props) => { try { window.posthog && posthog.capture && posthog.capture(name, props||{}); } catch(e){} };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-function fresh(){ return { name:"", messages:[], turn:0, plan:null, checked:{}, opened:false, gradAsked:false, reflectIdx:-1 }; }
+function fresh(){ return { name:"", messages:[], turn:0, plan:null, checked:{}, ratings:{}, opened:false, gradAsked:false, reflectIdx:-1 }; }
 function load(){ try { return JSON.parse(localStorage.getItem(STORE)); } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
 let state = load() || fresh();
@@ -829,6 +837,29 @@ function renderPlan(){
   $("redoBtn").onclick = () => { const n = state.name; state = fresh(); state.name = n; save(); show("chat"); };
   $("copyPitch").onclick = () => { try { navigator.clipboard.writeText($("pitchText").textContent); $("copyPitch").textContent = "Copied"; track("pitch_copied"); } catch(e){} };
   $("plan").querySelectorAll(".steps input").forEach(cb => cb.onchange = () => { state.checked[cb.dataset.i] = cb.checked; save(); track("step_checked", {checked: cb.checked}); });
+  addRatings();
+}
+
+/* ---------- thumbs up / down on each section (first step toward the step-through view) ---------- */
+function addRatings(){
+  state.ratings = state.ratings || {};
+  $("plan").querySelectorAll(".card.panel, .diag").forEach(box => {
+    const h = box.querySelector("h3");
+    const section = h ? h.textContent.trim() : "Diagnosis";
+    const bar = document.createElement("div");
+    bar.className = "rate";
+    bar.innerHTML = `<span>Was this helpful?</span>
+      <button type="button" data-v="up" aria-label="Helpful">👍</button>
+      <button type="button" data-v="down" aria-label="Not helpful">👎</button>`;
+    const paint = () => bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", state.ratings[section] === b.dataset.v));
+    bar.querySelectorAll("button").forEach(b => b.onclick = () => {
+      state.ratings[section] = state.ratings[section] === b.dataset.v ? null : b.dataset.v;
+      save(); paint();
+      if (state.ratings[section]) track("section_rated", { section, vote: state.ratings[section] });
+    });
+    paint();
+    box.appendChild(bar);
+  });
 }
 
 /* ---------- views ---------- */
@@ -872,5 +903,6 @@ else if (state.plan) { show("waiting"); fillReveal(); setScene("sceneReady"); $(
 else if (state.name && state.messages.length) show("chat");
 else show("landing");
 </script>
+<div class="build-stamp">Build 28</div>
 </body>
 </html>
