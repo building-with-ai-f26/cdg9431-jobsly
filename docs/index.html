@@ -54,6 +54,7 @@ ol.flow li,ul.ng li,.log li{margin-bottom:6px}
 .box blockquote{margin:0;font-size:15px}
 .rub li{margin-bottom:8px}
 .note{font-size:14px;color:var(--muted)}
+.coach{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#b32d38);margin:-4px 0 10px}
 footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:640px){.ba{grid-template-columns:1fr}.log{grid-template-columns:1fr}.log dt{margin-top:8px}}
 </style>
@@ -62,10 +63,11 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 <div class="wrap">
 <div class="brandbar"><a class="brand" href="app.html" aria-label="JobsDoctor"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v6.5a6 6 0 0 0 12 0V4.5"/><path d="M13 17v4.5a6 6 0 0 0 12 0V19.5"/></g><circle cx="7" cy="3.6" r="1.7" fill="currentColor"/><circle cx="19" cy="3.6" r="1.7" fill="currentColor"/><circle cx="25" cy="16" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="25" cy="16" r="1.1" fill="currentColor"/></svg><span class="wordmark">JobsDoctor</span></a></div>
 <header>
-  <span class="eyebrow">Build 4 · Product Page</span>
-  <h1>JobsDoctor <span style="font-size:.45em;color:var(--muted);font-family:Inter,sans-serif;font-weight:500">(working title)</span></h1>
+  <span class="eyebrow">Build 5 · Product Page</span>
+  <h1>JobsDoctor</h1>
+  <p class="coach">Your AI career coach</p>
   <p class="tagline">Resuscitate your job search.</p>
-  <p><strong>Your AI career coach.</strong> A short intake with our AI nurse helps you put into words what you actually want from your next role, not just which title you think fits. Then the doctor writes your job prescription: your diagnosis and guiding principle, areas to target with real roles and pay, questions to ask employers, how to get the meeting, and a ready-to-use pitch.</p>
+  <p>A short intake with our AI nurse helps you put into words what you actually want from your next role. Then the doctor writes your prescription: a ranked shortlist of 3–5 avenues with the big companies in each, a diagnosis and guiding principle, real roles and pay, questions to ask employers, and a ready-to-use pitch.</p>
   <div class="btns">
     <a class="btn" href="app.html">Try the prototype →</a>
     <a class="btn alt" id="repoLink" href="#" style="display:none">View the repo</a>
@@ -255,7 +257,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   <dl class="log">
     <dt>What shipped (Build 5)</dt>
     <dd><ul>
-      <li><strong>Step-through prescription.</strong> One section at a time, like slides, with Back / Next, progress dots and a "Show all" option (and Save as PDF still prints everything). This came straight from the outside tester, who called the full page "a 5-page printout."</li>
+      <li><strong>Tried a step-through prescription</strong> (one section at a time, like slides), from the outside tester's "5-page printout" feedback. In my own test run it felt worse than the full page, so I rolled it back and kept the full page with per-section ratings instead.</li>
       <li><strong>👍 / 👎 on every section</strong>, logged to PostHog as real-user quality scores; rated sections show a filled dot.</li>
       <li><strong>Shorter intake.</strong> Dropped the open "dig deeper" question that the outside tester called "beating a dead horse," and added a question on technology and AI skill at the end. The nurse no longer flatters ("that's a great pairing") or frames interests as pulling in two directions.</li>
       <li><strong>AI in business.</strong> The doctor's reference menu now includes technical and AI product management, solutions and forward-deployed engineering, AI strategy and consulting, and AI companies as an industry. A real tester with a tech background showed the menu only covered classic MBA paths.</li>
@@ -269,7 +271,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
     <dt>What broke (Build 5)</dt>
     <dd><ul>
       <li>A Build 4 upload silently left out the docs folder, so the live app didn't change. The build stamp now catches that in one glance.</li>
-      <li>In testing, the first version of the step-through hid every section because of a CSS conflict; caught and fixed before release.</li>
+      <li>The step-through view shipped and then got rolled back the same morning: it worked, but reading one section at a time felt worse than the full page.</li>
     </ul></dd>
     <dt>Spend and hours (Build 5)</dt>
     <dd>Under $1 in AI for test runs; hosting and analytics $0. About 4 hours this build.</dd>
@@ -362,7 +364,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   </dl>
 </section>
 
-<footer>Build 32 · December 2026</footer>
+<footer>Build 35 · December 2026</footer>
 </div>
 <script>
 // Builds the repo link automatically from the GitHub Pages address (owner.github.io/repo → github.com/owner/repo)

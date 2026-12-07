@@ -111,7 +111,8 @@ STAGES = {
     6: "Briefly acknowledge their answer; if they corrected your reflection, adopt their version. Then ask ONE question: where do they want to work, which cities or remote?",
     7: "Ask ONE question: the minimum yearly pay they would accept.",
     8: "Ask ONE question: do they have any interviews, meetings or leads already in motion?",
-    9: "Ask ONE question: how comfortable are they with technology and AI tools, from everyday use to building or coding?",
+    9: ("Ask ONE question: what technical skills do they have, such as programming languages, data tools or AI tools they use or have built with? "
+        "Ask it so they name specific skills, never so they rate their comfort or answer in one word."),
 }
 
 INTAKE_PROMPT = """You are the intake nurse at JobsDoctor, an AI career clinic whose tagline is "Resuscitate your job search".
@@ -333,6 +334,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        # Always check for a fresh copy, so visitors never see an old build after a deploy
+        self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def list_directory(self, path):
