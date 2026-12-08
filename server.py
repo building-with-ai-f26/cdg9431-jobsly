@@ -321,6 +321,17 @@ class BadRequest(Exception):
 # Web server: serves the docs/ folder and answers /api/chat
 # ---------------------------------------------------------------------------
 class Handler(SimpleHTTPRequestHandler):
+    # The bare address (jobsdoctor.onrender.com) opens the app itself; the Product Page lives on GitHub Pages.
+    def do_GET(self):
+        if self.path.split("?")[0] in ("", "/"):
+            self.path = "/app.html" + (self.path[1:] if "?" in self.path else "")
+        super().do_GET()
+
+    def do_HEAD(self):
+        if self.path.split("?")[0] in ("", "/"):
+            self.path = "/app.html"
+        super().do_HEAD()
+
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(DOCS), **kw)
 
