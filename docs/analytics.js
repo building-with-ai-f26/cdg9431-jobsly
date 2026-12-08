@@ -8,6 +8,9 @@
     person_profiles: "identified_only",
     capture_pageview: true,
     autocapture: true,
-    session_recording: { maskAllInputs: false }
+    mask_all_text: true,               // never send on-page text with click events
+    mask_all_element_attributes: true,
+    // Session replay: hide everything people type and all text on screen (names, answers, prescriptions)
+    session_recording: { maskAllInputs: true, maskTextSelector: "*" }
   });
 })();

@@ -260,7 +260,8 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
     <dd><ul>
       <li><strong>Tried a step-through prescription</strong> (one section at a time, like slides), from the outside tester's "5-page printout" feedback. In my own test run it felt worse than the full page, so I rolled it back and kept the full page with per-section ratings instead.</li>
       <li><strong>👍 / 👎 on every section</strong>, logged to PostHog as real-user quality scores; rated sections show a filled dot.</li>
-      <li><strong>Shorter intake.</strong> Dropped the open "dig deeper" question that the outside tester called "beating a dead horse," and added a question on technology and AI skill at the end. The nurse no longer flatters ("that's a great pairing") or frames interests as pulling in two directions.</li>
+      <li><strong>Intake experiments, then a rollback.</strong> I tried replacing a question with one about technical skills. In a real run, the vague answer it invited led to a weaker prescription, so I restored the original intake.</li>
+      <li><strong>Privacy for the class demo.</strong> PostHog session replay now masks everything people type and all on-screen text, so names, answers and prescriptions are never recorded.</li>
       <li><strong>AI in business.</strong> The doctor's reference menu now includes technical and AI product management, solutions and forward-deployed engineering, AI strategy and consulting, and AI companies as an industry. A real tester with a tech background showed the menu only covered classic MBA paths.</li>
       <li>"Your AI career coach" now sits under the logo on the app, and a build stamp in the corner confirms each deploy went live.</li>
     </ul></dd>
@@ -365,7 +366,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
   </dl>
 </section>
 
-<footer>Build 37 · December 2026</footer>
+<footer>Build 38 · December 2026</footer>
 </div>
 <script>
 // Builds the repo link automatically from the GitHub Pages address (owner.github.io/repo → github.com/owner/repo)
